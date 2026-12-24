@@ -1,0 +1,76 @@
+
+package com.holproxy.vpn
+
+import android.app.Activity
+import android.os.Bundle
+import android.graphics.Color
+import android.view.Gravity
+import android.widget.*
+
+class MainActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(30, 40, 30, 40)
+            setBackgroundColor(Color.rgb(12, 20, 38))
+        }
+
+        val title = TextView(this).apply {
+            text = "HOLPROXY VPN"
+            textSize = 30f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+        }
+
+        val subtitle = TextView(this).apply {
+            text = "Secure connection dashboard"
+            textSize = 16f
+            setTextColor(Color.LTGRAY)
+            gravity = Gravity.CENTER
+        }
+
+        val status = TextView(this).apply {
+            text = "Status: VPN service not configured"
+            textSize = 16f
+            setTextColor(Color.YELLOW)
+            gravity = Gravity.CENTER
+        }
+
+        val servers = Spinner(this)
+        val serverList = listOf(
+            "Select server",
+            "Server 1",
+            "Server 2",
+            "Server 3"
+        )
+
+        servers.adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_dropdown_item,
+            serverList
+        )
+
+        val connect = Button(this).apply {
+            text = "CONNECT"
+            setOnClickListener {
+                Toast.makeText(
+                    this@MainActivity,
+                    "VPN server configuration is still required",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+
+        layout.addView(title)
+        layout.addView(subtitle)
+        layout.addView(servers)
+        layout.addView(status)
+        layout.addView(connect)
+
+        setContentView(layout)
+    }
+}
